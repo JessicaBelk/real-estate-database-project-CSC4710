@@ -62,10 +62,16 @@ administrator may need to create the database and grant schema permissions.
 4. Run `\dt` to list the tables. Both clients should connect to the same host
    and database to see the same data.
 
-`data.sql` and `real_estate_db.sql` are currently empty; no sample records or
-queries are supplied. Database changes are stored on the server, not in Git.
-Git shares the SQL files, but changes to those files must be applied to the
-database separately.
+`data.sql` supplies fictional demonstration records, separate from the real
+RentCast staging data. Review it before running it: it requires all ten ERD
+tables to be empty and inserts the records in one transaction. Do not present
+the demo people, properties, ownership, or transactions as real. The script
+does not touch the RentCast staging tables or request ledger.
+
+`presentation_queries.sql` contains read-only queries for both the staged
+RentCast data and the fictional demonstration records. Label their results
+accordingly. Database changes are stored on the server, not in Git. Git shares
+the SQL files, but changes must be applied to the database separately.
 
 ## RentCast import and request safeguards
 
